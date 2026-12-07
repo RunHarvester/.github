@@ -37,22 +37,22 @@ $repos = @{
     'node-core'    = @{
         Description = 'Tunnel protocol, node runtime and signed self-update shared by the RunHarvester Node apps.'
         Topics      = 'rust', 'networking', 'proxy', 'websocket', 'runharvester'
-        Checks      = 'CI result', 'DCO'
+        Checks      = 'CI result', 'DCO', 'Conventional Commits'
     }
     'node-desktop' = @{
         Description = 'RunHarvester Node for Windows, macOS and Linux: share your connection safely. Desktop app and headless CLI.'
         Topics      = 'rust', 'desktop-app', 'windows', 'macos', 'linux', 'proxy', 'runharvester'
-        Checks      = 'CI result', 'DCO'
+        Checks      = 'CI result', 'DCO', 'Conventional Commits'
     }
     'node-mobile'  = @{
         Description = 'RunHarvester Node for Android: share your connection safely from your phone.'
         Topics      = 'flutter', 'rust', 'android', 'proxy', 'runharvester'
-        Checks      = 'CI result', 'DCO'
+        Checks      = 'CI result', 'DCO', 'Conventional Commits'
     }
     'node-esp32'   = @{
         Description = 'RunHarvester Node firmware for ESP32-S3 boards: a small always-on node with a screen.'
         Topics      = 'rust', 'esp32', 'esp32-s3', 'firmware', 'embedded', 'runharvester'
-        Checks      = 'CI result', 'DCO'
+        Checks      = 'CI result', 'DCO', 'Conventional Commits'
     }
     '.github'      = @{
         Description = 'Organisation profile, default community health files and organisation scripts of RunHarvester.'
@@ -116,6 +116,9 @@ $edit = @('repo', 'edit', $full, '--enable-discussions', '--enable-issues', '--e
     '--allow-update-branch')
 foreach ($topic in $spec.Topics) { $edit += '--add-topic', $topic }
 Invoke-Cmd gh $edit
+# A squash merge takes the pull request title (checked as Conventional Commits) and keeps the commits' sign-offs.
+Invoke-Cmd gh @('api', '-X', 'PATCH', "repos/$full", '-f', 'squash_merge_commit_title=PR_TITLE',
+    '-f', 'squash_merge_commit_message=COMMIT_MESSAGES')
 
 Write-Step 'Security settings'
 Invoke-Cmd gh @('api', '-X', 'PATCH', "repos/$full", '--input', '-') -Json (@{

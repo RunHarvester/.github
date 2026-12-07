@@ -26,6 +26,8 @@ written to be read before they are run.
 - PowerShell 7, `Set-StrictMode -Version Latest`, `$ErrorActionPreference = 'Stop'`; check `$LASTEXITCODE` after every
   native command.
 - English text, Conventional Commits, and a DCO sign-off on every commit (`git commit -s`).
+- Turn on the repository hooks once per clone: `git config core.hooksPath .githooks`. The `commit-msg` hook rejects a
+  subject that is not Conventional Commits or a message without a sign-off; CI checks the same and the pull request title.
 
 ## What not to do
 

@@ -28,3 +28,9 @@ default for repositories without one and the summary of what they share.
   any open-source license.
 
 Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Commit messages
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (`docs(profile): …`,
+`ci: …`) and carry a DCO sign-off. Every repository of the organisation ships a `commit-msg` hook that checks both;
+turn it on once per clone with `git config core.hooksPath .githooks`. CI checks the same on every pull request.
