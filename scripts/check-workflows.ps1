@@ -46,7 +46,8 @@ foreach ($root in $Path) {
             if ($code -match '\bwrite-all\b') {
                 $problems.Add("$(& $where $i): write-all is not allowed")
             }
-            elseif ($code -match '^\s+[\w-]+:\s*write\s*$' -and -not $isRelease) {
+            # Block, flow (`{ contents: write }`) and quoted forms all grant the same.
+            elseif ($code -match '(^\s+|[{,]\s*)["'']?[\w-]+["'']?\s*:\s*["'']?write["'']?\s*([,}]|$)' -and -not $isRelease) {
                 $problems.Add("$(& $where $i): write permission outside release.yml")
             }
 
